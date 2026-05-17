@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ Lead Gen AI Agent
 
-## Getting Started
+An AI-powered lead generation agent — type any niche, get a full prospect list with names, emails, phone numbers, websites and LinkedIn links, automatically synced to Google Sheets.
 
-First, run the development server:
+## What it does
+
+1. You type a niche (e.g. *"fitness coaches in Dubai"*)
+2. The agent searches Google Maps via Apify
+3. Scans each company website for real email addresses
+4. Filters to only leads that have a **name, phone number, and email**
+5. Streams results live into the UI
+6. Syncs everything to your Google Sheet automatically
+
+## Stack
+
+- **Next.js 16** — frontend + API
+- **Apify** (`compass/crawler-google-places`) — Google Maps scraping (free tier)
+- **Google Apps Script** — writes to Google Sheets (no credentials needed)
+
+## Setup
+
+### 1. Clone & install
+
+```bash
+git clone https://github.com/YOUR_USERNAME/lead-gen-agent
+cd lead-gen-agent
+npm install
+```
+
+### 2. Create `.env.local`
+
+```env
+APIFY_TOKEN=your_apify_token_here
+GOOGLE_SHEET_WEBHOOK_URL=your_apps_script_url_here
+```
+
+- Get your Apify token free at [console.apify.com](https://console.apify.com) → Settings → Integrations
+- For the Google Sheets webhook, follow step 3 below
+
+### 3. Connect Google Sheets (no credentials needed)
+
+1. Open your Google Sheet → **Extensions → Apps Script**
+2. Paste this and click **Deploy → New deployment → Web app** (Who has access: **Anyone**)
+
+```javascript
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Name", "Company", "Phone", "Website", "Email", "LinkedIn URL"]);
+  }
+
+  data.leads.forEach(function(lead) {
+    sheet.appendRow([lead.name, lead.company, lead.phone, lead.website, lead.email, lead.linkedin]);
+  });
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ success: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+3. Copy the deployment URL → paste as `GOOGLE_SHEET_WEBHOOK_URL` in `.env.local`
+
+### 4. Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Click the **Lead Generation** card on the home screen
+2. Type your niche — e.g. `"gym owners in Dubai"` or `"web agencies in London"`
+3. Select how many leads you want (10–30)
+4. Hit **Find Leads →** and watch it work live
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with [Next.js](https://nextjs.org) · Powered by [Apify](https://apify.com)
