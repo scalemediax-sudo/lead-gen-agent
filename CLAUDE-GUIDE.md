@@ -1,201 +1,173 @@
-# How to Build an AI Agent with Claude
+# Build AI Agents with Claude — No Code Required
 
 ---
 
-## What is CLAUDE.md?
+## What This Is
+
+This is a lead generation AI agent.
+
+You type a niche — like *"gym owners in Dubai"* — and it automatically:
+
+- Searches Google Maps for real businesses in that niche
+- Visits each business website and extracts their email address
+- Filters out any lead that is missing a name, phone number, or email
+- Streams every lead live into your screen one by one
+- Syncs the full list to your Google Sheet automatically
+
+No manual searching. No copy-pasting. You type one sentence and get a ready-to-use prospect list in under a minute.
+
+---
+
+## How It Was Built
+
+This entire app was built using **Claude Code** — an AI developer you talk to in plain English.
+
+No hiring. No agency. No coding experience needed.
+
+Here is exactly how it was done:
+
+---
+
+### Step 1 — Write a CLAUDE.md File
 
 CLAUDE.md is a file you create inside your project folder.
 
-It is the first thing Claude reads every time you open your project. Think of it as a job description you hand to a new employee on day one — you describe what you want built, how it should look, what tools to use, and what rules to follow.
+It tells Claude what you want built. Claude reads this file every time it opens your project — like an employee reading their job description on day one.
 
-The better you write it, the better Claude builds.
-
-You only write it once. Claude handles everything else.
-
----
-
-## Three Ways to Install Claude
-
-### 1. Cursor (Recommended for Beginners)
-
-Cursor is VS Code with AI built in. You write your CLAUDE.md, open the folder, and Claude edits your files directly inside the editor.
-
-**Setup:**
-1. Download Cursor from **cursor.sh**
-2. Open your project folder in Cursor
-3. Press `Ctrl + L` to open the AI chat
-4. Type: *"Read the CLAUDE.md file and build the project"*
-
-Claude will read your file and start writing code, line by line, inside your editor.
-
----
-
-### 2. Desktop App
-
-The Claude desktop app lets you drag your project folder into the chat and Claude reads all your files directly — no copy-pasting.
-
-**Setup:**
-1. Download from **claude.ai/download**
-2. Open the app on Mac or Windows
-3. Drag your project folder into the chat window
-4. Paste your CLAUDE.md content and say what you want built
-
----
-
-### 3. Terminal (Claude Code CLI — Most Powerful)
-
-This is the most powerful option. Claude works fully autonomously — it reads your files, writes code, installs packages, runs the app, and fixes errors on its own.
-
-**Setup:**
-1. Install Node.js from **nodejs.org**
-2. Open your terminal and run:
-   ```
-   npm install -g @anthropic-ai/claude-code
-   ```
-3. Navigate to your project folder:
-   ```
-   cd your-project-folder
-   ```
-4. Start Claude Code:
-   ```
-   claude
-   ```
-
-Claude now works like a real developer. You just answer its questions.
-
----
-
-## How to Explain Your Project to Claude
-
-This is the most important part. Claude can only build what you describe.
-
-Here is what to include in your CLAUDE.md — and how to write each section.
-
----
-
-### 1. What you are building
-
-Write one paragraph describing the final product. Explain it like you are describing it to a friend who has never seen it.
-
-**Example:**
-> A web app where the user types a niche (like "gym owners in Dubai") and an AI agent automatically finds businesses, extracts their emails, phone numbers, and websites, then syncs everything to a Google Sheet.
-
----
-
-### 2. Tech stack
-
-List every technology you want used. If you do not specify, Claude will choose — and it may choose something you don't want.
-
-**Example:**
-```
-- Next.js 14 with TypeScript
-- Tailwind CSS for styling
-- Apify for web scraping
-- Google Apps Script for Google Sheets
-```
-
----
-
-### 3. How it works — step by step
-
-Write the exact flow of your app. Number each step. Be specific.
-
-**Example:**
-```
-1. User types a niche in the search bar
-2. Backend converts it into a location + keyword query
-3. Apify scrapes Google Maps for matching businesses
-4. For each business, the app visits their website to find an email
-5. Only leads with a name, phone, and email are kept
-6. Results stream live to the UI one by one
-7. All leads sync to Google Sheets automatically
-```
-
----
-
-### 4. Design style
-
-Describe the look. Give colour codes if you have them. Reference apps you like.
-
-**Example:**
-> Dark navy background (#030712). Premium SaaS look — think Linear or Vercel. Blue gradient accents. Cards with hover glow.
-
----
-
-### 5. Rules Claude must follow
-
-Write any hard limits. This stops Claude from overcomplicating things or going in the wrong direction.
-
-**Example:**
-```
-- Keep it free — use Apify free tier only
-- No service account files — use webhook for Google Sheets
-- Stream results live — do not wait for all leads before showing anything
-- Skip any lead missing a name, phone number, or email
-```
-
----
-
-### 6. Environment variables needed
-
-List any API keys or secrets the app will need. Claude will remind you to add them.
-
-**Example:**
-```
-- APIFY_TOKEN — from console.apify.com
-- GOOGLE_SHEET_WEBHOOK_URL — from Google Apps Script
-```
-
----
-
-## Full CLAUDE.md Example
+This is what the CLAUDE.md for this agent looked like:
 
 ```
 # Project: Lead Generation AI Agent
 
 ## What I am building
-A web app where the user types a niche and an AI agent finds
-businesses, extracts their contact details, and syncs them to
-a Google Sheet automatically.
+A web app where the user types a niche like "gym owners in Dubai"
+and an AI agent finds real businesses, extracts their emails and
+phone numbers, and automatically syncs everything to a Google Sheet.
 
 ## Tech stack
 - Next.js 14 with TypeScript
-- Tailwind CSS
-- Apify (compass/crawler-google-places)
-- Google Apps Script webhook
+- Tailwind CSS for styling
+- Apify for Google Maps scraping
+- Google Apps Script for syncing to Google Sheets
 
-## How it works
+## How the agent works
 1. User types a niche
-2. Backend parses it into a search query and location
-3. Apify scrapes Google Maps
-4. App visits each website to find an email
-5. Leads with name + phone + email stream live to the UI
-6. All leads sync to Google Sheets
+2. App converts it into a location and keyword search
+3. Apify scrapes Google Maps for matching businesses
+4. App visits each website to find a real email address
+5. Leads with a name, phone, and email stream live to the screen
+6. All leads sync to Google Sheets automatically
 
 ## Design
 - Dark navy background (#030712)
-- Premium look — Linear / Vercel style
+- Premium look — Linear and Vercel style
 - Blue gradient accents
+- Robot avatar cards for each AI agent employee
 
 ## Rules
-- Free tools only
-- No service account JSON
-- Parallel email extraction — not one by one
+- Free tools only — Apify free tier, Google Apps Script
+- No service account files — use webhook for Sheets
+- Stream results live — do not wait for everything to finish
+- Skip any lead missing a name, phone number, or email
 
-## Environment variables
+## Environment variables needed
 - APIFY_TOKEN
 - GOOGLE_SHEET_WEBHOOK_URL
 ```
 
+That is the entire brief. Claude built the rest.
+
 ---
 
-## First Prompt to Send Claude
+### Step 2 — Install Claude Code
 
-Once your CLAUDE.md is ready, send this:
+There are three ways to run Claude as your developer.
 
-> *"Read the CLAUDE.md and build the full project exactly as described. Start with setup, then the backend API, then the frontend. Let me know when you need any API keys."*
+**Cursor** — Best if you want to see the code being written in real time.
+Download Cursor from cursor.sh. Open your project folder. Press `Ctrl + L` and type what you want built.
 
-Claude will do the rest.
+**Desktop App** — Best if you want a clean, simple interface.
+Download from claude.ai/download. Drag your project folder into the chat. Claude reads all your files directly.
+
+**Terminal (Claude Code CLI)** — The most powerful option. Claude works fully on its own.
+```
+npm install -g @anthropic-ai/claude-code
+cd your-project-folder
+claude
+```
+Claude reads your files, writes all the code, installs packages, runs the app, and fixes errors by itself. You just answer its questions.
+
+---
+
+### Step 3 — Tell Claude What to Build
+
+Once your CLAUDE.md is ready, send Claude this one message:
+
+> *"Read the CLAUDE.md and build the full project exactly as described. Start with setup, then the backend, then the frontend. Ask me when you need any API keys."*
+
+Claude will:
+- Set up the full project structure
+- Write every file and every function
+- Install all dependencies
+- Ask you for API keys when needed
+- Fix any errors it runs into on its own
+
+You just watch it build.
+
+---
+
+### Step 4 — Add Your API Keys
+
+Two free accounts are all you need:
+
+**Apify** — for scraping Google Maps
+- Sign up free at console.apify.com
+- Go to Settings → Integrations → copy your API token
+
+**Google Sheets** — for syncing leads automatically
+- Open your Google Sheet
+- Go to Extensions → Apps Script
+- Paste the webhook script Claude gives you
+- Deploy it and copy the URL
+
+Add both to a `.env.local` file in your project folder:
+```
+APIFY_TOKEN=your_token_here
+GOOGLE_SHEET_WEBHOOK_URL=your_script_url_here
+```
+
+---
+
+### Step 5 — Push to GitHub and Deploy
+
+Save your project on GitHub:
+```
+git init
+git add .
+git commit -m "Lead gen AI agent"
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin master
+```
+
+Deploy live on **Vercel** in 2 minutes:
+1. Go to vercel.com → connect your GitHub
+2. Select your repo → add your two environment variables
+3. Click Deploy
+
+Your agent is now live. Anyone can use it from a link.
+
+---
+
+## What You Can Build Next
+
+The same approach works for any AI agent:
+
+- **Cold Email Writer** — paste a company name, get a personalised cold email
+- **DM Outreach Agent** — generate custom DMs for Instagram or LinkedIn
+- **Lead Qualifier** — score and rank every lead by how likely they are to buy
+- **Content Repurposer** — paste a video transcript, get 10 tweets and a newsletter
+
+You write the CLAUDE.md. Claude builds it. You ship it.
 
 ---
 
